@@ -18,9 +18,11 @@ if (Test-Path $HuntSource) {
 }
 
 # Copy install.ps1 (self-referential - this is the installer)
+$InstallSource = Join-Path "$PSScriptRoot" "install.ps1"
 $InstallTarget = Join-Path $ScriptsDir "install.ps1"
-if (Test-Path $HuntSource -and $HuntSource -ne $InstallTarget) {
-    Copy-Item -Path $HuntSource -Destination $InstallTarget -Force
+if ((Test-Path $InstallSource) -and $InstallSource -ne $InstallTarget) {
+    Copy-Item -Path $InstallSource -Destination $InstallTarget -Force
+    Write-Host "Installed install.ps1 to $InstallTarget"
 }
 
 # Create default config
