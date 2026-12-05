@@ -38,3 +38,12 @@ def test_scripts_use_ascii_dashes():
         assert "-" in content, f"{path} contains no dash characters at all"
         # Verify no em-dash present
         assert "—" not in content, f"{path} contains em-dash"
+
+def test_scripts_have_no_bom():
+    """Scripts must not start with UTF-8 BOM (EF BB BF), which PowerShell 5.1
+    may misinterpret when dot-sourcing BOM-less files using the ANSI code page."""
+    for path in ["scripts/hunt.ps1", "scripts/install.ps1"]:
+        with open(path, "rb") as f:
+            raw = f.read()
+        # Verify no UTF-8 BOM at start
+        assert not raw.startswith(b"\xef\xbb\xbf"), f"{path} starts with UTF-8 BOM"
